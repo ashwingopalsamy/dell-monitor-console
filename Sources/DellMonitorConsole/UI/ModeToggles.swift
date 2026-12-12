@@ -1,15 +1,16 @@
 import SwiftUI
 import AppKit
 
-/// Dark Mode, Night Shift and True Tone as round toggles, measured from the Control Center Display panel. Only the
-/// modes this Mac offers appear; with fewer than three the columns keep their width and centre as a group.
+/// Dark Mode, Night Shift, True Tone and Keep Awake as round toggles, measured from the Control Center Display panel.
+/// Only the modes this Mac offers appear. Up to three keep Control Center's column width and centre as a group; four
+/// share the width evenly.
 struct ModeToggleRow: View {
     @Environment(ModeStore.self) private var modes
     /// True when the row sits straight under a display's slider, with no hairline between.
     var afterSlider = false
 
-    /// Three columns across the popover less 8pt a side: Control Center's 101.5pt pitch.
-    private static let column = (Metric.popoverWidth - 16) / 3
+    /// Three columns across the popover less 8pt a side is Control Center's 101.5pt pitch. Four take 76pt each.
+    private var column: CGFloat { (Metric.popoverWidth - 16) / CGFloat(max(3, modes.modes.count)) }
     /// The knob ends 15pt above this row (5pt inside the slider's frame, then the row's 10pt padding), which is the 15pt
     /// Control Center leaves from knob to circle.
     private static let topAfterSlider: CGFloat = 0
@@ -18,12 +19,12 @@ struct ModeToggleRow: View {
     private static let bottom: CGFloat = 11.4
 
     var body: some View {
-        // The three circles' glass renders together. Spacing 0, so they never merge.
+        // The circles' glass renders together. Spacing 0, so they never merge.
         GlassEffectContainer(spacing: 0) {
             HStack(alignment: .top, spacing: 0) {
                 ForEach(modes.modes) { mode in
                     ModeToggle(mode: mode)
-                        .frame(width: Self.column)
+                        .frame(width: column)
                 }
             }
         }
@@ -60,12 +61,15 @@ private struct ModeToggle: View {
     private static let nightShiftFill = Color(hue: 31 / 360, saturation: 0.78, brightness: 0.96)
     /// About #258CF9
     private static let trueToneFill = Color(hue: 211 / 360, saturation: 0.85, brightness: 0.976)
+    /// About #FFCF1A: the yellow iOS gives Low Power Mode, the other power switch.
+    private static let keepAwakeFill = Color(hue: 48 / 360, saturation: 0.9, brightness: 1)
 
     private var title: String {
         switch mode.id {
         case .darkMode: "Dark Mode"
         case .nightShift: "Night Shift"
         case .trueTone: "True Tone"
+        case .keepAwake: "Keep Awake"
         }
     }
 
@@ -74,13 +78,14 @@ private struct ModeToggle: View {
         case .darkMode: Self.darkModeFill
         case .nightShift: Self.nightShiftFill
         case .trueTone: Self.trueToneFill
+        case .keepAwake: Self.keepAwakeFill
         }
     }
 
-    /// Black on the white Dark Mode disc, white on the two colours, the label colour on the well.
+    /// Black on the white Dark Mode and yellow Keep Awake discs, white on orange and blue, the label colour on the well.
     private var glyphColor: Color {
         guard mode.isOn else { return Palette.label }
-        return mode.id == .darkMode ? .black : .white
+        return mode.id == .darkMode || mode.id == .keepAwake ? .black : .white
     }
 
     /// The pending fade, for the tint and the glyph only.

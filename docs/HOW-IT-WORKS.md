@@ -53,14 +53,15 @@ read back, up to three times, and shown only once it matches. If it never does, 
 
 ## The switches on the Mac
 
-Dark Mode, Night Shift and True Tone belong to the Mac, not to a monitor, so none of them goes over DDC/CI. They are a
-row of three round Liquid Glass circles under the displays. Below them, "Display Settings…" opens System Settings >
+Dark Mode, Night Shift, True Tone and Keep Awake belong to the Mac, not to a monitor, so none of them goes over DDC/CI.
+They are a row of round Liquid Glass circles under the displays: up to three keep Control Center's pitch, four share
+the width evenly. Below them, "Display Settings…" opens System Settings >
 Displays and closes the panel; schedules, arrangement and resolution stay there.
 
 ### Which ones appear
 
 Only the modes this Mac has. True Tone is hidden when the Mac does not support it, Night Shift when CoreBrightness is
-missing. Dark Mode is always shown, because it has a fallback.
+missing. Dark Mode is always shown, because it has a fallback. Keep Awake is always shown, because its API is public.
 
 ### How each is set
 
@@ -72,6 +73,12 @@ Dark Mode goes through SkyLight (`SLSSetAppearanceThemeLegacy`), inside a Window
 own switch fades. `SLSNewTransition` holds the screen, the switch happens, the hold lasts 200 ms so apps can redraw
 in the new appearance, and `SLSInvokeTransition` fades the hold away over 0.4 s. If a transition symbol is missing the
 switch is instant.
+
+Keep Awake holds one IOKit power assertion, `PreventUserIdleDisplaySleep`, named "Keep Awake in Dell Monitor
+Console" so `pmset -g assertions` and Activity Monitor show where it comes from. It is the one `caffeinate -d` holds,
+and it keeps the Mac from idle sleep as well as the displays. It does not stop sleep on lid close or from the Apple
+menu, changes no power setting, and belongs to the app's process, so quitting releases it and every launch starts
+with it off. Its read-back asks the power manager whether the assertion is still live.
 
 If the SkyLight call has not taken effect after about 300 ms, the app asks System Events to switch it through
 AppleScript. macOS then asks for Automation, once. This is the only path in the app that can raise a permission

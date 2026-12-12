@@ -1,8 +1,9 @@
 import SwiftUI
 
 // The Display panel's three glyphs. Control Center draws its own artwork here, not SF Symbols, so these are vector
-// copies measured from a 2x screenshot of the panel. Geometry is in points on an 18pt box centred in the frame and
-// scales with it. Each glyph is one path: a fill or a fade covers it evenly, and its holes show what is behind.
+// copies measured from a 2x screenshot of the panel. Keep Awake has no Display panel artwork and uses an SF Symbol.
+// Geometry is in points on an 18pt box centred in the frame and scales with it. Each glyph is one path: a fill or a
+// fade covers it evenly, and its holes show what is behind.
 
 /// A mode's glyph, filled with the foreground style.
 struct ModeGlyph: View {
@@ -13,6 +14,7 @@ struct ModeGlyph: View {
         case .darkMode: DarkModeGlyph()
         case .nightShift: NightShiftGlyph()
         case .trueTone: TrueToneGlyph()
+        case .keepAwake: Image(systemName: "cup.and.heat.waves.fill").resizable().scaledToFit()
         }
     }
 }

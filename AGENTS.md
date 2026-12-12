@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## What this is
 A macOS 26 menu bar app (Swift 6, SwiftUI, no dependencies) that sets the brightness of the displays attached to the
-Mac and switches True Tone, Dark Mode and Night Shift. Nothing else. Not affiliated with, endorsed by or supported by Dell.
+Mac, switches True Tone, Dark Mode and Night Shift, and keeps the Mac awake on request. Nothing else. Not affiliated with, endorsed by or supported by Dell.
 
 ## Commands
 ```sh
@@ -26,6 +26,8 @@ Use `xcrun swift`, not the `swift` on PATH: a swiftly toolchain there fails agai
   echoed VCP code. A display with another client on its channel returns that client's answers too.
 - UI state is what the display reported, or visibly pending. Never optimistic and silent.
 - True Tone, Dark Mode and Night Shift are set on the Mac, never over DDC. The UI shows what the system reported after the change, or visibly pending. Dark Mode falls back to System Events only if the SkyLight call does not take effect.
+- Keep Awake is one public IOKit power assertion (`PreventUserIdleDisplaySleep`) held by this process. It is never
+  persisted and dies with the app. No `caffeinate` subprocess, no power settings changed.
 
 ## Layout
 `Sources/DellMonitorConsole/{App,DDC,Display,Store,Persist,UI}`, `Tests/DellMonitorConsoleTests`, `scripts/`.
