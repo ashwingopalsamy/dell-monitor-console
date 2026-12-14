@@ -28,17 +28,19 @@ const nav: { id: string; label: string; icon: string[] }[] = [
 
 const perms = facts.permissions.theirs;
 
-// The replica's three switches, in the state the real panel shows them at first. A switch that follows a schedule
+// The replica's four switches, in the state the real panel shows them at first. A switch that follows a schedule
 // says until when; a change by hand turns that into "Until Tomorrow", as macOS words it (the script does that part).
-const modes: { id: "dark" | "night" | "tone"; name: string; on: boolean; until?: string }[] = [
+const modes: { id: "dark" | "night" | "tone" | "awake"; name: string; on: boolean; until?: string }[] = [
   { id: "dark", name: "Dark Mode", on: true, until: "Sunrise" },
   { id: "night", name: "Night Shift", on: false, until: "22:00" },
   { id: "tone", name: "True Tone", on: true },
+  { id: "awake", name: "Keep Awake", on: false },
 ];
 const rebuilt = [
   { id: "dark", name: "Dark Mode", line: "Cross-fades across the screen, as the system's own switch does." },
   { id: "night", name: "Night Shift", line: 'Follows your schedule; a manual change reads "Until Tomorrow", as macOS words it.' },
   { id: "tone", name: "True Tone", line: "Shown only on Macs whose display has it." },
+  { id: "awake", name: "Keep Awake", line: "Keeps the Mac and its displays from sleeping while the app runs, as caffeinate does. Closing the lid still sleeps it." },
 ] as const;
 
 ---
@@ -65,12 +67,12 @@ const rebuilt = [
     <section id="top" class="hero" aria-labelledby="h-top">
       <div class="copy">
         <h1 id="h-top"><span class="hl1">One panel for</span> <span class="hl1 dim">every display on your Mac.</span></h1>
-        <p>Set the backlight of your Dell monitors and the built-in display, and switch Dark Mode, Night Shift and True Tone, from one Liquid Glass panel in the menu bar. No network.</p>
+        <p>Set the backlight of your Dell monitors and the built-in display, switch Dark Mode, Night Shift and True Tone, and keep your Mac awake, from one Liquid Glass panel in the menu bar. No network.</p>
       </div>
 
       {/* The monitor is the Dell: its row's slider and the dial move one level. Dark Mode and Night Shift change its
-          picture; True Tone does not, because only the built-in display has True Tone. */}
-      <div class="stage" data-console data-dark="on" data-night="off" data-tone="on" style="--l:0.6">
+          picture; True Tone does not, because only the built-in display has True Tone, and Keep Awake does not. */}
+      <div class="stage" data-console data-dark="on" data-night="off" data-tone="on" data-awake="off" style="--l:0.6">
         <div class="rig">
           <div class="bloom" aria-hidden="true"></div>
           <div class="monitor" aria-hidden="true">
@@ -143,9 +145,9 @@ const rebuilt = [
     </section>
 
     <section id="panel" class="sec" aria-labelledby="h-panel">
-      <Side id="panel" eyebrow="The Display panel, rebuilt" title="Leave macOS's Display panel closed." lede="Brightness for every display, and the three switches you reach for next to it, in the same glass." />
+      <Side id="panel" eyebrow="The Display panel, rebuilt" title="Leave macOS's Display panel closed." lede="Brightness for every display, and the four switches you reach for next to it, in the same glass." />
       <div class="body rebuilt">
-        <img class="shot" src={`${BASE}screens/popover.png`} width="384" height="410" loading="lazy" decoding="async" alt="The panel: a brightness slider for the built-in display and for a Dell monitor, then Dark Mode, Night Shift and True Tone, then Display Settings." />
+        <img class="shot" src={`${BASE}screens/popover.png`} width="384" height="414" loading="lazy" decoding="async" alt="The panel: a brightness slider for the built-in display, then Dark Mode, Night Shift, True Tone and Keep Awake, with Keep Awake on, then Display Settings." />
         <div>
           <dl class="ml">
             {rebuilt.map((r) => (

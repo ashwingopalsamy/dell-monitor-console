@@ -1,9 +1,10 @@
 import AppKit
 import Foundation
+import IOKit.pwr_mgt
 import ObjectiveC
 
-/// The system-wide display modes the app can flip, in the order the macOS display panel lists them.
-enum ModeID: String, CaseIterable, Sendable { case darkMode, nightShift, trueTone }
+/// The system-wide modes the app can flip: the three in the order the macOS display panel lists them, then Keep Awake.
+enum ModeID: String, CaseIterable, Sendable { case darkMode, nightShift, trueTone, keepAwake }
 
 /// When a mode next changes on its own, worded as macOS words it ("On Until Sunrise").
 enum Until: Equatable, Sendable { case sunrise, sunset, tomorrow, time(hour: Int, minute: Int) }
@@ -22,7 +23,7 @@ protocol ModeBackend: Sendable {
 }
 
 enum ModeBackends {
-    static let all: [any ModeBackend] = [DarkModeBackend(), NightShiftBackend(), TrueToneBackend()]
+    static let all: [any ModeBackend] = [DarkModeBackend(), NightShiftBackend(), TrueToneBackend(), KeepAwakeBackend()]
 }
 
 /// What CBBlueLightClient reported, decoded inside the actor so the raw buffer never leaves it.
@@ -282,4 +283,49 @@ struct TrueToneBackend: ModeBackend {
         await CoreBrightness.shared.trueToneEnabled().map { ModeReading(isOn: $0, until: nil) }
     }
     func write(_ on: Bool) async -> Bool { await CoreBrightness.shared.setTrueTone(on) }
+}
+
+/// Keep Awake through a public IOKit power assertion, as `caffeinate -d` holds one: while it is held neither the
+/// displays nor the Mac sleep from idle. Closing the lid or choosing Sleep still sleeps the Mac. The assertion belongs
+/// to this process, so quitting the app releases it and a relaunch starts with Keep Awake off.
+struct KeepAwakeBackend: ModeBackend {
+    var id: ModeID { .keepAwake }
+
+    /// The power assertion API is public and always present.
+    func isAvailable() async -> Bool { true }
+    func read() async -> ModeReading? { ModeReading(isOn: await PowerAssertion.shared.isHeld(), until: nil) }
+    func write(_ on: Bool) async -> Bool { await PowerAssertion.shared.set(on) }
+}
+
+/// Owns the one assertion the app may hold, so a double toggle can never leak a second one.
+private actor PowerAssertion {
+    static let shared = PowerAssertion()
+
+    /// Display sleep is the stronger of the two idle assertions: it keeps the Mac awake as well.
+    private static let type = kIOPMAssertionTypePreventUserIdleDisplaySleep
+    /// Shown by `pmset -g assertions` and Activity Monitor, so the hold can be traced to this app.
+    private static let reason = "Keep Awake in Dell Monitor Console"
+
+    private var id: IOPMAssertionID?
+
+    func set(_ on: Bool) -> Bool {
+        if on {
+            guard id == nil else { return true }
+            var created = IOPMAssertionID(0)
+            guard IOPMAssertionCreateWithName(Self.type as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
+                                              Self.reason as CFString, &created) == kIOReturnSuccess else { return false }
+            id = created
+            return true
+        }
+        guard let held = id else { return true }
+        guard IOPMAssertionRelease(held) == kIOReturnSuccess else { return false }
+        id = nil
+        return true
+    }
+
+    /// Asks the power manager whether the assertion is still live, rather than trusting the stored ID.
+    func isHeld() -> Bool {
+        guard let held = id else { return false }
+        return IOPMAssertionCopyProperties(held)?.takeRetainedValue() != nil
+    }
 }

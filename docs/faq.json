@@ -7,7 +7,7 @@
   {
     "id": "switches",
     "q": "Which switches will I see?",
-    "a": "Only the ones this Mac has, as a row of three round glass circles under the displays. Dark Mode is always shown. True Tone is hidden when the Mac does not support it, and Night Shift when CoreBrightness is missing. A switch shows pending until macOS itself reports the change; if it never does, the row says \"Did not change\" and shows what macOS reported. The text under a switch is worded as macOS words it, such as \"On Until Sunrise\"."
+    "a": "Only the ones this Mac has, as a row of round glass circles under the displays. Dark Mode and Keep Awake are always shown. True Tone is hidden when the Mac does not support it, and Night Shift when CoreBrightness is missing. A switch shows pending until macOS itself reports the change; if it never does, the row says \"Did not change\" and shows what macOS reported. The text under a switch is worded as macOS words it, such as \"On Until Sunrise\"."
   },
   {
     "id": "software-dim",

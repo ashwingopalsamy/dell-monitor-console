@@ -1,8 +1,8 @@
-// The replica's three switches. Each flips its own state, worded as the app words it: a switch that follows a
+// The replica's four switches. Each flips its own state, worded as the app words it: a switch that follows a
 // schedule reads "Until Tomorrow" once it is changed by hand, and one without a schedule reads plain On or Off.
 // The stage carries each state, and the stylesheet does the rest: Dark Mode turns the monitor and the panel light
 // or dark, Night Shift warms the monitor's picture, and True Tone leaves it alone, because only the built-in display
-// has True Tone. Dark Mode cross-fades, as macOS does, through a snapshot. Without this script the switches show
+// has True Tone. Keep Awake changes nothing on screen, as in the app. Dark Mode cross-fades, as macOS does, through a snapshot. Without this script the switches show
 // their first state and stay disabled.
 const stage = document.querySelector<HTMLElement>("[data-console]");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");

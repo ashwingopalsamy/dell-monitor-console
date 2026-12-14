@@ -6,7 +6,7 @@ A macOS 26 menu bar panel that sets the backlight of Dell and other DDC/CI monit
 switches Dark Mode, Night Shift and True Tone, so macOS's own Display panel can stay closed. It talks to your monitors
 over the cable and to nobody else, has no network code, and is not affiliated with, endorsed by or supported by Dell.
 
-<p align="center"><img alt="The panel: a brightness slider for the built-in display and for a Dell monitor, then Dark Mode, Night Shift and True Tone, then Display Settings." src="docs/images/popover.png" width="384"></p>
+<p align="center"><img alt="The panel: a brightness slider for the built-in display, then Dark Mode, Night Shift, True Tone and Keep Awake, with Keep Awake on, then Display Settings." src="docs/images/popover.png" width="384"></p>
 
 ## by the numbers
 
@@ -26,13 +26,13 @@ with a U2723QE as well. Method, raw figures and what was not measured: [docs/MET
 | Network | **none** | `dell.com` hosts |
 | Launch to its first window | ≈ 0.26 s (measured on 1.1.2) | ≈ 0.3 s |
 | All displays read | **0.30–0.32 s** | n/a |
-| Features | **4**: brightness, True Tone, Dark Mode, Night Shift | 45 documented commands |
+| Features | **5**: brightness, True Tone, Dark Mode, Night Shift, Keep Awake | 45 documented commands |
 
 ¹ Monitors are read on launch, wake, display change and popover open, never on a timer. With no external monitor
 attached, the menu bar icon shows the built-in display's level and re-reads it every 2 s, because the brightness keys
 and auto-brightness change it behind the app's back. That read is macOS's own brightness and never touches a monitor.
 
-This covers brightness and three switches on the Mac. It does not switch inputs, drive a KVM, store presets or update
+This covers brightness and four switches on the Mac. It does not switch inputs, drive a KVM, store presets or update
 firmware: if you need those, keep Dell's app.
 
 ## what you get
@@ -40,7 +40,8 @@ firmware: if you need those, keep Dell's app.
 | | |
 |---|---|
 | **One panel** | a macOS 26 Liquid Glass panel from the menu bar: one slider for every display macOS is driving, the built-in one included |
-| **Three switches** | Dark Mode, Night Shift and True Tone as round glass toggles under the sliders. Only the ones this Mac has appear (Dark Mode always does). The text under each is worded as macOS words it, such as "On Until Sunrise" |
+| **Four switches** | Dark Mode, Night Shift, True Tone and Keep Awake as round glass toggles under the sliders. Only the ones this Mac has appear (Dark Mode and Keep Awake always do). The text under each is worded as macOS words it, such as "On Until Sunrise" |
+| **Keep Awake** | holds one public IOKit power assertion, as `caffeinate -d` does, so neither the displays nor the Mac sleep from idle. Closing the lid still sleeps the Mac. It lasts while the app runs |
 | **A cross-fade** | Dark Mode switches under a WindowServer fade, as System Settings' own switch does, instead of cutting |
 | **Display Settings…** | the last row opens System Settings > Displays and closes the panel. Schedules, arrangement and resolution stay there |
 | **Menu bar icon**<br><img src="docs/images/menubar-icon.png" width="32" alt="The menu bar icon: a dial whose lit rays follow a display's brightness."> | the lit rays are the level of the external monitor you used last (else the first); the centre dot means an external monitor is attached. With none attached the rays show the built-in display's level and the dot is off |

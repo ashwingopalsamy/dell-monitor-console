@@ -53,7 +53,7 @@ const inner = row(
           el("div", { display: "flex", color: "#f5f5f7" }, "One panel for"),
           el("div", { display: "flex", color: "#a3a6ad" }, "every display on your Mac."),
         ]),
-        el("div", { display: "flex", fontSize: 25, color: "#8a8d94" }, "Brightness, Dark Mode, Night Shift and True Tone. No network."),
+        el("div", { display: "flex", fontSize: 25, color: "#8a8d94" }, "Brightness, Dark Mode, Night Shift, True Tone, Keep Awake. No network."),
       ]),
       icon(200),
     ]),

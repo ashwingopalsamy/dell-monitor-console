@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-14
+
+A Keep Awake switch joins Dark Mode, Night Shift and True Tone, so the Mac and its displays stay awake while you need
+them, without a Terminal window running `caffeinate`.
+
+### Added
+- Keep Awake, a fourth round toggle after True Tone. While it is on, neither the displays nor the Mac sleep from
+  idle, through one public IOKit power assertion (`PreventUserIdleDisplaySleep`, as `caffeinate -d` holds). Closing
+  the lid or choosing Sleep still sleeps the Mac. It lasts while the app runs and starts off at every launch. The
+  toggle shows on only once the power manager reports the assertion as live.
+
+### Changed
+- With four toggles the row shares the panel's width evenly; with three or fewer it keeps Control Center's pitch.
+
 ## [2.0.0] - 2026-11-02
 
 Dell Monitor Console is no longer brightness and nothing else. It is now one Liquid Glass panel for every display on
