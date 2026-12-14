@@ -6,7 +6,7 @@ A macOS 26 menu bar panel that sets the backlight of Dell and other DDC/CI monit
 switches Dark Mode, Night Shift and True Tone, so macOS's own Display panel can stay closed. It talks to your monitors
 over the cable and to nobody else, has no network code, and is not affiliated with, endorsed by or supported by Dell.
 
-<p align="center"><img alt="The panel: a brightness slider for the built-in display and for a Dell monitor, then Dark Mode, Night Shift and True Tone, then Display Settings." src="docs/images/popover.png" width="384"></p>
+<p align="center"><img alt="The panel: a brightness slider for the built-in display, then Dark Mode, Night Shift, True Tone and Keep Awake, with Keep Awake on, then Display Settings." src="docs/images/popover.png" width="384"></p>
 
 ## by the numbers
 

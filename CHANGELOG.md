@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-14
+
+A Keep Awake switch joins Dark Mode, Night Shift and True Tone, so the Mac and its displays stay awake while you need
+them, without a Terminal window running `caffeinate`.
+
 ### Added
 - Keep Awake, a fourth round toggle after True Tone. While it is on, neither the displays nor the Mac sleep from
   idle, through one public IOKit power assertion (`PreventUserIdleDisplaySleep`, as `caffeinate -d` holds). Closing

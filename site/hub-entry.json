@@ -2,5 +2,5 @@
   "slug": "dell-monitor-console",
   "binding": "DELL_MONITOR_CONSOLE",
   "name": "Dell Monitor Console",
-  "description": "A macOS 26 menu bar panel in Liquid Glass: brightness for your Dell and other DDC/CI displays, plus Dark Mode, Night Shift and True Tone."
+  "description": "A macOS 26 menu bar panel in Liquid Glass: brightness for your Dell and other DDC/CI displays, plus Dark Mode, Night Shift, True Tone and Keep Awake."
 }

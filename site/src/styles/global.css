@@ -134,7 +134,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; }
 
 /* The panel, drawn the way the app draws it: 320 wide, radius 20, Liquid Glass, hairlines inset 16, a capsule slider
-   whose track starts where the name does, three round switches and the Display Settings… row. Its colours are the
+   whose track starts where the name does, four round switches and the Display Settings… row. Its colours are the
    app's own; the page around it has none. The --ui tokens follow the replica's own Dark Mode switch. */
 .pop, .mini-card {
   --ui-ink: rgba(255, 255, 255, 0.94);
@@ -206,14 +206,15 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 .drag .fill { transition: none; }
 .drag .knob { transition: transform 0.24s var(--spring), background-color 0.15s, box-shadow 0.15s; }
 
-/* The switches: three columns across the panel less 8 a side; a 36 glass circle, its name, and its state at 40%, which
+/* The switches: four columns across the panel less 8 a side; a 36 glass circle, its name, and its state at 40%, which
    breaks after "Until". Off is plain glass; on is the mode's own colour. */
-.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px 8px 11px; }
+.modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px 8px 11px; }
 .mode { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; border: 0; background: none; color: var(--ui-ink); font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mode:disabled { cursor: default; }
 .mode[data-mode="dark"] { --on: #fff; --on-ink: #000; }
 .mode[data-mode="night"] { --on: #f59936; --on-ink: #fff; }
 .mode[data-mode="tone"] { --on: #258cf9; --on-ink: #fff; }
+.mode[data-mode="awake"] { --on: #ffcf1a; --on-ink: #000; }
 .orb { width: 36px; height: 36px; transition: background-color 0.12s ease-out, color 0.12s ease-out, transform 0.25s var(--spring); }
 .orb .mg { width: 18px; height: 18px; overflow: visible; }
 .mode[aria-pressed="true"] .orb { background-color: var(--on); color: var(--on-ink); }
@@ -334,7 +335,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 
 .more > p { font-size: clamp(19px, 2vw, 24px); line-height: 1.5; color: var(--t2); letter-spacing: -0.015em; text-wrap: pretty; }
 
-/* The panel, rebuilt: the real screenshot beside the three switches. The screenshot is the window with its own shadow
+/* The panel, rebuilt: the real screenshot beside the four switches. The screenshot is the window with its own shadow
    on transparent, so it sits on the page without a box. The glyphs are the panel's own, in the page's grey. */
 .rebuilt { display: grid; grid-template-columns: 384px minmax(0, 1fr); align-items: center; column-gap: 40px; }
 .body.rebuilt > * + * { margin-top: 0; }

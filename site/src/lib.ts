@@ -190,7 +190,7 @@ export const tiles: Tile[] = [
 
 // For search results and share cards. It holds no figure, so it cannot go stale when docs/METRICS.md is re-measured.
 export const description =
-  "A macOS 26 menu bar panel in Liquid Glass. It sets the brightness of the Dell and other DDC/CI displays on your Mac, the built-in one included, and switches Dark Mode, Night Shift and True Tone. No network.";
+  "A macOS 26 menu bar panel in Liquid Glass. It sets the brightness of the Dell and other DDC/CI displays on your Mac, the built-in one included, switches Dark Mode, Night Shift and True Tone, and keeps the Mac awake. No network.";
 
 const author = {
   "@type": "Person",
@@ -222,6 +222,8 @@ export function softwareApplication() {
       "Dark Mode",
       "Night Shift",
       "True Tone",
+      "keep awake",
+      "caffeinate",
       "macOS",
       "Apple silicon",
       "software dimming",
@@ -231,6 +233,7 @@ export function softwareApplication() {
       "Per-display brightness: one slider per display, over DDC/CI on Dell and other monitors that answer, and on the built-in display",
       "Real backlight control where a display answers DDC/CI, software dimming where it does not",
       "Dark Mode, Night Shift and True Tone switches, so macOS's own Display panel can stay closed",
+      "A Keep Awake switch that stops the Mac and its displays from sleeping while the app runs",
       "One Liquid Glass menu bar panel on macOS 26",
       "A Display Settings shortcut that opens System Settings > Displays",
       "Scroll over the menu bar icon to nudge the display used last",

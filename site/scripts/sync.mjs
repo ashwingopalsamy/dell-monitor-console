@@ -38,7 +38,7 @@ const pages = [
   { slug: "metrics", src: "docs/METRICS.md", title: "By the numbers", anchor: "#numbers",
     description: "Measured on one M4 Pro Mac: version 2.0.0 on 2026-11-02 with a Dell U2424HE, and the rows marked 1.1.2 on 2026-10-11 and 12 with a Dell U2723QE and a U2424HE. Dell's app, Display and Peripheral Manager 2.3 (DDPM), was launched once, sampled and quit; its install size and history come from its files and its own log." },
   { slug: "how-it-works", src: "docs/HOW-IT-WORKS.md", title: "How it works", anchor: "#control",
-    description: "One slider per display: real backlight where a display answers DDC/CI, a software dim where it does not, macOS for the built-in panel. Every request goes twice and every reply is validated. Dark Mode, Night Shift and True Tone are set on the Mac, not over DDC/CI." },
+    description: "One slider per display: real backlight where a display answers DDC/CI, a software dim where it does not, macOS for the built-in panel. Every request goes twice and every reply is validated. Dark Mode, Night Shift, True Tone and Keep Awake are set on the Mac, not over DDC/CI." },
   { slug: "privacy", src: "docs/PRIVACY.md", title: "Privacy", anchor: "#privacy",
     description: "No network, no permissions in normal use, no telemetry, and the commands to check it yourself." },
   { slug: "install", src: "docs/INSTALL.md", title: "Install", anchor: "#install",
@@ -269,7 +269,7 @@ knowledge.site = {
     ? `Version ${version}. Download the DMG, install with Homebrew, or build it from source.`
     : "Not released yet. There is no DMG, no Homebrew cask and no GitHub release; build it from source.",
   summary:
-    `A macOS 26+ menu bar panel in Liquid Glass. It sets the brightness of the Dell and other DDC/CI displays attached to your Mac, the built-in one included, one slider each, and switches Dark Mode, Night Shift and True Tone, so macOS's own Display panel can stay closed. ` +
+    `A macOS 26+ menu bar panel in Liquid Glass. It sets the brightness of the Dell and other DDC/CI displays attached to your Mac, the built-in one included, one slider each, and switches Dark Mode, Night Shift and True Tone, so macOS's own Display panel can stay closed. A Keep Awake switch stops the Mac and its displays from sleeping while the app runs. ` +
     `Real backlight control over DDC/CI where a display answers, software dimming where it does not. ` +
     `${f.size.ours} installed (Dell's own app: ${f.size.theirs}), ${f.memory.ours} of memory when idle (${f.memory.theirs}), no network, no permissions in normal use, no telemetry, and it never polls your monitors. ` +
     `On a monitor it sends one DDC/CI feature, brightness: keep Dell's app for input switching, KVM, presets or firmware. Made by Ashwin Gopalsamy. ` +
@@ -307,7 +307,7 @@ knowledge.privacy = {
   dependencies: 0,
   stores: "UserDefaults apps.ashwingopalsamy.dellmonitorconsole: the display used last, and the level of each software-dimmed display",
   sends:
-    "one DDC/CI feature, brightness (VCP 0x10), to the displays; no power, input, preset or vendor commands. True Tone, Dark Mode and Night Shift are set on the Mac, never over DDC/CI",
+    "one DDC/CI feature, brightness (VCP 0x10), to the displays; no power, input, preset or vendor commands. True Tone, Dark Mode, Night Shift and Keep Awake are set on the Mac, never over DDC/CI",
 };
 
 writeFileSync(join(root, "src/generated/knowledge.json"), JSON.stringify(knowledge, null, 2));
