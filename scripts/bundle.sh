@@ -30,6 +30,10 @@ else
 fi
 rm -rf "$ICON_DIR"
 
+# Local symbols are more than half of the executable and nothing reads them at run time. Stripped after the icon is
+# drawn and before signing, because stripping breaks the signature the linker put on the binary.
+strip -x "$APP/Contents/MacOS/DellMonitorConsole" 2>/dev/null
+
 # Ad hoc signature: no certificate is assumed. Each rebuild changes the code identity, so grants tied to it (Keychain,
 # privacy) may prompt again after every build. The entitlement lets the Dark Mode fallback ask System Events; it prompts
 # only if that fallback runs.
